@@ -40,7 +40,7 @@ export default function Login() {
       });
       
       // Redirect to home or previous page
-      const from = searchParams.get('from') || '/';
+      const from = searchParams.get('from') || '/home';
       navigate(from);
     } catch (err) {
       setError(err.response?.data?.message || 'Invalid email or password');
