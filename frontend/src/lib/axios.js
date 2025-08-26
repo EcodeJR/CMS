@@ -61,12 +61,10 @@ api.interceptors.response.use(
     isRefreshing = true;
     
     try {
-      // Get the refresh token from cookies (handled automatically with credentials)
-      const response = await axios.post(`${API_URL}/auth/refresh-token`, {}, {
-        withCredentials: true
-      });
+      // The refresh token is sent automatically via HTTP-only cookie
+      const response = await api.post('/auth/refresh-token', {}, { withCredentials: true });
       
-      const { accessToken } = response.data.data;
+      const { accessToken } = response.data.data || response.data;
       
       // Store the new access token
       localStorage.setItem('accessToken', accessToken);
